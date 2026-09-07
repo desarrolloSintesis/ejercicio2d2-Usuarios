@@ -1,0 +1,280 @@
+ El volumen de la unidad C no tiene etiqueta.
+ El n£mero de serie del volumen es: 42D3-13F7
+
+ Directorio de C:\desarrollo\TNT\ejercicios1y2Adesarrollar\ejericio2APP-v1
+
+06/09/2026  11:40 p. m.    <DIR>          .
+06/09/2026  11:40 p. m.    <DIR>          ..
+06/09/2026  07:54 p. m.               225 .gitignore
+06/09/2026  11:39 p. m.    <DIR>          app
+06/09/2026  11:40 p. m.                 0 archivosEnvio.txt
+06/09/2026  07:54 p. m.               167 build.gradle.kts
+06/09/2026  11:29 p. m.    <DIR>          gradle
+06/09/2026  07:54 p. m.             1,120 gradle.properties
+06/09/2026  07:54 p. m.             8,728 gradlew
+06/09/2026  07:54 p. m.             2,937 gradlew.bat
+06/09/2026  07:54 p. m.               452 local.properties
+06/09/2026  11:35 p. m.            17,231 resumenCodigosEjeUsuarios-v0.txt
+06/09/2026  07:54 p. m.               629 settings.gradle.kts
+               9 archivos         31,489 bytes
+
+ Directorio de C:\desarrollo\TNT\ejercicios1y2Adesarrollar\ejericio2APP-v1\app
+
+06/09/2026  11:39 p. m.    <DIR>          .
+06/09/2026  11:39 p. m.    <DIR>          ..
+06/09/2026  07:54 p. m.                 6 .gitignore
+06/09/2026  07:54 p. m.             1,067 build.gradle.kts
+06/09/2026  11:29 p. m.    <DIR>          src
+               2 archivos          1,073 bytes
+
+ Directorio de C:\desarrollo\TNT\ejercicios1y2Adesarrollar\ejericio2APP-v1\app\src
+
+06/09/2026  11:29 p. m.    <DIR>          .
+06/09/2026  11:29 p. m.    <DIR>          ..
+06/09/2026  11:29 p. m.    <DIR>          androidTest
+06/09/2026  11:29 p. m.    <DIR>          main
+06/09/2026  11:29 p. m.    <DIR>          test
+               0 archivos              0 bytes
+
+ Directorio de C:\desarrollo\TNT\ejercicios1y2Adesarrollar\ejericio2APP-v1\app\src\androidTest
+
+06/09/2026  11:29 p. m.    <DIR>          .
+06/09/2026  11:29 p. m.    <DIR>          ..
+06/09/2026  11:29 p. m.    <DIR>          java
+               0 archivos              0 bytes
+
+ Directorio de C:\desarrollo\TNT\ejercicios1y2Adesarrollar\ejericio2APP-v1\app\src\androidTest\java
+
+06/09/2026  11:29 p. m.    <DIR>          .
+06/09/2026  11:29 p. m.    <DIR>          ..
+06/09/2026  11:29 p. m.    <DIR>          com
+               0 archivos              0 bytes
+
+ Directorio de C:\desarrollo\TNT\ejercicios1y2Adesarrollar\ejericio2APP-v1\app\src\androidTest\java\com
+
+06/09/2026  11:29 p. m.    <DIR>          .
+06/09/2026  11:29 p. m.    <DIR>          ..
+06/09/2026  11:29 p. m.    <DIR>          example
+               0 archivos              0 bytes
+
+ Directorio de C:\desarrollo\TNT\ejercicios1y2Adesarrollar\ejericio2APP-v1\app\src\androidTest\java\com\example
+
+06/09/2026  11:29 p. m.    <DIR>          .
+06/09/2026  11:29 p. m.    <DIR>          ..
+06/09/2026  11:29 p. m.    <DIR>          ejercicio2usuarios
+               0 archivos              0 bytes
+
+ Directorio de C:\desarrollo\TNT\ejercicios1y2Adesarrollar\ejericio2APP-v1\app\src\androidTest\java\com\example\ejercicio2usuarios
+
+06/09/2026  11:29 p. m.    <DIR>          .
+06/09/2026  11:29 p. m.    <DIR>          ..
+06/09/2026  07:54 p. m.               687 ExampleInstrumentedTest.kt
+               1 archivos            687 bytes
+
+ Directorio de C:\desarrollo\TNT\ejercicios1y2Adesarrollar\ejericio2APP-v1\app\src\main
+
+06/09/2026  11:29 p. m.    <DIR>          .
+06/09/2026  11:29 p. m.    <DIR>          ..
+06/09/2026  11:02 p. m.             1,279 AndroidManifest.xml
+06/09/2026  11:29 p. m.    <DIR>          java
+06/09/2026  11:29 p. m.    <DIR>          keepRules
+06/09/2026  11:29 p. m.    <DIR>          res
+               1 archivos          1,279 bytes
+
+ Directorio de C:\desarrollo\TNT\ejercicios1y2Adesarrollar\ejericio2APP-v1\app\src\main\java
+
+06/09/2026  11:29 p. m.    <DIR>          .
+06/09/2026  11:29 p. m.    <DIR>          ..
+06/09/2026  11:29 p. m.    <DIR>          com
+               0 archivos              0 bytes
+
+ Directorio de C:\desarrollo\TNT\ejercicios1y2Adesarrollar\ejericio2APP-v1\app\src\main\java\com
+
+06/09/2026  11:29 p. m.    <DIR>          .
+06/09/2026  11:29 p. m.    <DIR>          ..
+06/09/2026  11:29 p. m.    <DIR>          example
+               0 archivos              0 bytes
+
+ Directorio de C:\desarrollo\TNT\ejercicios1y2Adesarrollar\ejericio2APP-v1\app\src\main\java\com\example
+
+06/09/2026  11:29 p. m.    <DIR>          .
+06/09/2026  11:29 p. m.    <DIR>          ..
+06/09/2026  11:29 p. m.    <DIR>          ejercicio2usuarios
+               0 archivos              0 bytes
+
+ Directorio de C:\desarrollo\TNT\ejercicios1y2Adesarrollar\ejericio2APP-v1\app\src\main\java\com\example\ejercicio2usuarios
+
+06/09/2026  11:29 p. m.    <DIR>          .
+06/09/2026  11:29 p. m.    <DIR>          ..
+06/09/2026  11:07 p. m.               343 DatosGlobales.kt
+06/09/2026  11:24 p. m.             2,424 MainActivity.kt
+06/09/2026  11:21 p. m.             3,334 UsuariosNuevos.kt
+               3 archivos          6,101 bytes
+
+ Directorio de C:\desarrollo\TNT\ejercicios1y2Adesarrollar\ejericio2APP-v1\app\src\main\keepRules
+
+06/09/2026  11:29 p. m.    <DIR>          .
+06/09/2026  11:29 p. m.    <DIR>          ..
+06/09/2026  07:54 p. m.               418 rules.keep
+               1 archivos            418 bytes
+
+ Directorio de C:\desarrollo\TNT\ejercicios1y2Adesarrollar\ejericio2APP-v1\app\src\main\res
+
+06/09/2026  11:29 p. m.    <DIR>          .
+06/09/2026  11:29 p. m.    <DIR>          ..
+06/09/2026  11:29 p. m.    <DIR>          drawable
+06/09/2026  11:29 p. m.    <DIR>          layout
+06/09/2026  11:29 p. m.    <DIR>          mipmap-anydpi-v26
+06/09/2026  11:29 p. m.    <DIR>          mipmap-hdpi
+06/09/2026  11:29 p. m.    <DIR>          mipmap-mdpi
+06/09/2026  11:29 p. m.    <DIR>          mipmap-xhdpi
+06/09/2026  11:29 p. m.    <DIR>          mipmap-xxhdpi
+06/09/2026  11:29 p. m.    <DIR>          mipmap-xxxhdpi
+06/09/2026  11:29 p. m.    <DIR>          values
+06/09/2026  11:29 p. m.    <DIR>          values-night
+06/09/2026  11:29 p. m.    <DIR>          xml
+               0 archivos              0 bytes
+
+ Directorio de C:\desarrollo\TNT\ejercicios1y2Adesarrollar\ejericio2APP-v1\app\src\main\res\drawable
+
+06/09/2026  11:29 p. m.    <DIR>          .
+06/09/2026  11:29 p. m.    <DIR>          ..
+06/09/2026  07:54 p. m.             5,606 ic_launcher_background.xml
+06/09/2026  07:54 p. m.             1,702 ic_launcher_foreground.xml
+               2 archivos          7,308 bytes
+
+ Directorio de C:\desarrollo\TNT\ejercicios1y2Adesarrollar\ejericio2APP-v1\app\src\main\res\layout
+
+06/09/2026  11:29 p. m.    <DIR>          .
+06/09/2026  11:29 p. m.    <DIR>          ..
+06/09/2026  11:25 p. m.             2,311 activity_main.xml
+06/09/2026  10:57 p. m.             3,263 activity_usuarios_nuevos.xml
+               2 archivos          5,574 bytes
+
+ Directorio de C:\desarrollo\TNT\ejercicios1y2Adesarrollar\ejericio2APP-v1\app\src\main\res\mipmap-anydpi-v26
+
+06/09/2026  11:29 p. m.    <DIR>          .
+06/09/2026  11:29 p. m.    <DIR>          ..
+06/09/2026  07:54 p. m.               343 ic_launcher.xml
+06/09/2026  07:54 p. m.               343 ic_launcher_round.xml
+               2 archivos            686 bytes
+
+ Directorio de C:\desarrollo\TNT\ejercicios1y2Adesarrollar\ejericio2APP-v1\app\src\main\res\mipmap-hdpi
+
+06/09/2026  11:29 p. m.    <DIR>          .
+06/09/2026  11:29 p. m.    <DIR>          ..
+06/09/2026  07:54 p. m.             1,404 ic_launcher.webp
+06/09/2026  07:54 p. m.             2,898 ic_launcher_round.webp
+               2 archivos          4,302 bytes
+
+ Directorio de C:\desarrollo\TNT\ejercicios1y2Adesarrollar\ejericio2APP-v1\app\src\main\res\mipmap-mdpi
+
+06/09/2026  11:29 p. m.    <DIR>          .
+06/09/2026  11:29 p. m.    <DIR>          ..
+06/09/2026  07:54 p. m.               982 ic_launcher.webp
+06/09/2026  07:54 p. m.             1,772 ic_launcher_round.webp
+               2 archivos          2,754 bytes
+
+ Directorio de C:\desarrollo\TNT\ejercicios1y2Adesarrollar\ejericio2APP-v1\app\src\main\res\mipmap-xhdpi
+
+06/09/2026  11:29 p. m.    <DIR>          .
+06/09/2026  11:29 p. m.    <DIR>          ..
+06/09/2026  07:54 p. m.             1,900 ic_launcher.webp
+06/09/2026  07:54 p. m.             3,918 ic_launcher_round.webp
+               2 archivos          5,818 bytes
+
+ Directorio de C:\desarrollo\TNT\ejercicios1y2Adesarrollar\ejericio2APP-v1\app\src\main\res\mipmap-xxhdpi
+
+06/09/2026  11:29 p. m.    <DIR>          .
+06/09/2026  11:29 p. m.    <DIR>          ..
+06/09/2026  07:54 p. m.             2,884 ic_launcher.webp
+06/09/2026  07:54 p. m.             5,914 ic_launcher_round.webp
+               2 archivos          8,798 bytes
+
+ Directorio de C:\desarrollo\TNT\ejercicios1y2Adesarrollar\ejericio2APP-v1\app\src\main\res\mipmap-xxxhdpi
+
+06/09/2026  11:29 p. m.    <DIR>          .
+06/09/2026  11:29 p. m.    <DIR>          ..
+06/09/2026  07:54 p. m.             3,844 ic_launcher.webp
+06/09/2026  07:54 p. m.             7,778 ic_launcher_round.webp
+               2 archivos         11,622 bytes
+
+ Directorio de C:\desarrollo\TNT\ejercicios1y2Adesarrollar\ejericio2APP-v1\app\src\main\res\values
+
+06/09/2026  11:29 p. m.    <DIR>          .
+06/09/2026  11:29 p. m.    <DIR>          ..
+06/09/2026  07:54 p. m.               147 colors.xml
+06/09/2026  11:02 p. m.                80 strings.xml
+06/09/2026  07:54 p. m.               426 themes.xml
+               3 archivos            653 bytes
+
+ Directorio de C:\desarrollo\TNT\ejercicios1y2Adesarrollar\ejericio2APP-v1\app\src\main\res\values-night
+
+06/09/2026  11:29 p. m.    <DIR>          .
+06/09/2026  11:29 p. m.    <DIR>          ..
+06/09/2026  07:54 p. m.               338 themes.xml
+               1 archivos            338 bytes
+
+ Directorio de C:\desarrollo\TNT\ejercicios1y2Adesarrollar\ejericio2APP-v1\app\src\main\res\xml
+
+06/09/2026  11:29 p. m.    <DIR>          .
+06/09/2026  11:29 p. m.    <DIR>          ..
+06/09/2026  07:54 p. m.               478 backup_rules.xml
+06/09/2026  07:54 p. m.               551 data_extraction_rules.xml
+               2 archivos          1,029 bytes
+
+ Directorio de C:\desarrollo\TNT\ejercicios1y2Adesarrollar\ejericio2APP-v1\app\src\test
+
+06/09/2026  11:29 p. m.    <DIR>          .
+06/09/2026  11:29 p. m.    <DIR>          ..
+06/09/2026  11:29 p. m.    <DIR>          java
+               0 archivos              0 bytes
+
+ Directorio de C:\desarrollo\TNT\ejercicios1y2Adesarrollar\ejericio2APP-v1\app\src\test\java
+
+06/09/2026  11:29 p. m.    <DIR>          .
+06/09/2026  11:29 p. m.    <DIR>          ..
+06/09/2026  11:29 p. m.    <DIR>          com
+               0 archivos              0 bytes
+
+ Directorio de C:\desarrollo\TNT\ejercicios1y2Adesarrollar\ejericio2APP-v1\app\src\test\java\com
+
+06/09/2026  11:29 p. m.    <DIR>          .
+06/09/2026  11:29 p. m.    <DIR>          ..
+06/09/2026  11:29 p. m.    <DIR>          example
+               0 archivos              0 bytes
+
+ Directorio de C:\desarrollo\TNT\ejercicios1y2Adesarrollar\ejericio2APP-v1\app\src\test\java\com\example
+
+06/09/2026  11:29 p. m.    <DIR>          .
+06/09/2026  11:29 p. m.    <DIR>          ..
+06/09/2026  11:29 p. m.    <DIR>          ejercicio2usuarios
+               0 archivos              0 bytes
+
+ Directorio de C:\desarrollo\TNT\ejercicios1y2Adesarrollar\ejericio2APP-v1\app\src\test\java\com\example\ejercicio2usuarios
+
+06/09/2026  11:29 p. m.    <DIR>          .
+06/09/2026  11:29 p. m.    <DIR>          ..
+06/09/2026  07:54 p. m.               354 ExampleUnitTest.kt
+               1 archivos            354 bytes
+
+ Directorio de C:\desarrollo\TNT\ejercicios1y2Adesarrollar\ejericio2APP-v1\gradle
+
+06/09/2026  11:29 p. m.    <DIR>          .
+06/09/2026  11:29 p. m.    <DIR>          ..
+06/09/2026  07:54 p. m.             1,138 gradle-daemon-jvm.properties
+06/09/2026  07:54 p. m.             1,106 libs.versions.toml
+06/09/2026  11:29 p. m.    <DIR>          wrapper
+               2 archivos          2,244 bytes
+
+ Directorio de C:\desarrollo\TNT\ejercicios1y2Adesarrollar\ejericio2APP-v1\gradle\wrapper
+
+06/09/2026  11:29 p. m.    <DIR>          .
+06/09/2026  11:29 p. m.    <DIR>          ..
+06/09/2026  07:54 p. m.            45,457 gradle-wrapper.jar
+06/09/2026  07:54 p. m.               384 gradle-wrapper.properties
+               2 archivos         45,841 bytes
+
+     Total de archivos en la lista:
+              44 archivos        138,368 bytes
+              98 dirs  17,944,506,368 bytes libres

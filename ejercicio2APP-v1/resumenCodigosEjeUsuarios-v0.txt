@@ -1,0 +1,382 @@
+================================================================================
+                    RESUMEN DE CÓDIGO - EJERCICIO USUARIOS v0
+================================================================================
+
+FUNCIONALIDADES:
+----------------
+Este sistema permite la gestión básica de usuarios en una aplicación Android,
+incluyendo las siguientes capacidades:
+
+1.  AUTENTICACIÓN (LOGIN):
+    - Permite el ingreso mediante un nombre de usuario y una contraseña.
+    - Cuenta con un usuario inicial cargado por defecto: ADMIN / ADMIN.
+    - Valida las credenciales contra una lista global en memoria.
+    - Proporciona retroalimentación visual mediante Toasts (mensajes breves).
+
+2.  REGISTRO DE NUEVOS USUARIOS:
+    - Permite dar de alta nuevos usuarios con Nombre, Nick de Usuario y Clave.
+    - Registra automáticamente quién es el "Creador" del nuevo usuario,
+      tomando el nombre del usuario que está actualmente logueado.
+    - Realiza validaciones básicas para asegurar que ningún campo quede vacío.
+
+3.  VISUALIZACIÓN DE DATOS:
+    - Muestra una tabla/lista dinámica con todos los usuarios registrados.
+    - La lista es persistente mientras la aplicación esté en memoria gracias
+      al uso de un objeto Singleton (DatosGlobales).
+    - El área de visualización es desplazable (scrollable) para manejar
+      múltiples registros.
+
+4.  NAVEGACIÓN Y CONTROL:
+    - Flujo fluido entre la pantalla de Login y la pantalla de Gestión de Usuarios.
+    - Botón de salida para cerrar la aplicación desde el Login.
+    - Botón de retorno para volver al Login desde la gestión de usuarios.
+
+--------------------------------------------------------------------------------
+DIBUJO DE PANTALLAS (MAQUETACIÓN)
+--------------------------------------------------------------------------------
+
+PANTALLA: MainActivity (activity_main.xml)
++-------------------------------------------------------------+
+|                                                         [X] | <-- btnSalir
+|                                                             |
+|                            LOGIN                            | <-- textView
+|                                                             |
+|                +---------------------------+                |
+|                | Usuario Nik               |                | <-- txtUsuarioNuevo
+|                +---------------------------+                |
+|                                                             |
+|                +---------------------------+                |
+|                | •••••••••••••             |                | <-- txtClaveNuevo
+|                +---------------------------+                |
+|                                                             |
+|                [ NUEVOS USUARIOS ]                          | <-- btnNuevosU
+|                                                             |
++-------------------------------------------------------------+
+
+PANTALLA: UsuariosNuevos (activity_usuarios_nuevos.xml)
++-------------------------------------------------------------+
+|                                                             |
+|                  NUEVOS USUARIOS        [ VOLVER ]          | <-- textView2 / btnVolver
+|                                                             |
+|                +---------------------------+                |
+|                | Nombre Completo           |                | <-- txtNombreNuevo
+|                +---------------------------+                |
+|                                                             |
+|                +---------------------------+                |
+|                | Usuario Nik               |                | <-- txtUsuarioNuevo
+|                +---------------------------+                |
+|                                                             |
+|                +---------------------------+                |
+|                | Contraseña                |                | <-- txtClaveNuevo
+|                +---------------------------+                |
+|                                                             |
+|                         [ INGRESAR ]                        | <-- btnIngresar
+|                                                             |
+|      +-----------------------------------------------+      |
+|      | Lista de Usuarios                             |      |
+|      |                                               |      |
+|      | Creado por: ADMIN | Nombre: ...               |      | <-- txvTablaUsuarios
+|      |                                               |      |
+|      +-----------------------------------------------+      |
+|                                                             |
++-------------------------------------------------------------+
+
+--------------------------------------------------------------------------------
+ARCHIVOS DE CÓDIGO
+--------------------------------------------------------------------------------
+
+Nombre del archivo: DatosGlobales.kt
+Descripcion: Define el modelo de datos 'Usuario' y un objeto Singleton para
+             almacenar la lista de usuarios compartida en toda la app.
+Enlace a otros archvos:
+    - MainActivity.kt (Consulta la lista para el Login)
+    - UsuariosNuevos.kt (Agrega y lee de la lista)
+Codigo completo:
+package com.example.ejercicio2usuarios
+
+import java.io.Serializable
+
+/**
+ * Modelo de datos que representa a un usuario en el sistema.
+ * Implementa Serializable para permitir el paso de objetos entre Activities si fuera necesario.
+ */
+data class Usuario(
+    val creador: String, // Usuario que dio de alta este registro
+    val nombre: String,  // Nombre real de la persona
+    val usuario: String, // Nick para el login
+    val clave: String    // Contraseña asociada
+) : Serializable
+
+/**
+ * Objeto Singleton que mantiene el estado de los datos de forma global
+ * mientras la aplicación está en ejecución.
+ */
+object DatosGlobales {
+    // Lista mutable que se inicializa con un administrador por defecto del SISTEMA.
+    val listaUsuarios = mutableListOf<Usuario>(
+        Usuario("SISTEMA", "ADMINISTRADOR", "ADMIN", "ADMIN")
+    )
+}
+
+--------------------------------------------------------------------------------
+
+Nombre del archivo: MainActivity.kt
+Descripcion: Actividad principal que gestiona el acceso al sistema (Login).
+Enlace a otros archvos:
+    - activity_main.xml (Layout de la pantalla)
+    - DatosGlobales.kt (Para validar credenciales)
+    - UsuariosNuevos.kt (Destino tras un login exitoso)
+Codigo completo:
+package com.example.ejercicio2usuarios
+
+import android.content.Intent
+import android.os.Bundle
+import android.widget.Button
+import android.widget.EditText
+import android.widget.Toast
+import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+
+class MainActivity : AppCompatActivity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        // Habilita el diseño de borde a borde (Edge-to-Edge)
+        enableEdgeToEdge()
+        // Establece la interfaz definida en activity_main.xml
+        setContentView(R.layout.activity_main)
+
+        // Ajuste de paddings para respetar las barras del sistema (estado y navegación)
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            insets
+        }
+
+        // --- VINCULACIÓN DE COMPONENTES DE LA UI ---
+        val btnNuevoU = findViewById<Button>(R.id.btnNuevosU)
+        val btnSalir = findViewById<Button>(R.id.btnSalir)
+        val txtInpUsuario = findViewById<EditText>(R.id.txtUsuarioNuevo)
+        val txtInpClave = findViewById<EditText>(R.id.txtClaveNuevo)
+
+        // BOTÓN SALIR: Finaliza la actividad y cierra la aplicación.
+        btnSalir.setOnClickListener {
+            finish()
+        }
+
+        // BOTÓN INGRESAR: Valida credenciales e inicia la siguiente pantalla.
+        btnNuevoU.setOnClickListener {
+            // Captura los valores ingresados por el usuario, eliminando espacios extras.
+            val usuarioInput = txtInpUsuario.text.toString().trim()
+            val claveInput = txtInpClave.text.toString().trim()
+
+            // BÚSQUEDA: Se busca en la lista global un objeto Usuario que coincida.
+            val usuarioEncontrado = DatosGlobales.listaUsuarios.find {
+                it.usuario == usuarioInput && it.clave == claveInput
+            }
+
+            // Si se encontró el usuario (login válido)
+            if (usuarioEncontrado != null) {
+                val usuarioLogeado = usuarioEncontrado.usuario
+                mensaje("Ingresando como $usuarioLogeado")
+
+                // NAVEGACIÓN: Se crea un Intent para ir a la pantalla de UsuariosNuevos.
+                val intent = Intent(this, UsuariosNuevos::class.java)
+                // Se pasa el nombre del usuario logueado como parámetro extra.
+                intent.putExtra("USUARIO_LOGUEADO", usuarioLogeado)
+                startActivity(intent)
+
+                // Se cierra MainActivity para que no quede en la pila de retroceso.
+                finish()
+
+            } else {
+                // Si los datos no coinciden con ningún usuario de la lista.
+                mensaje("Datos incorrectos")
+            }
+        }
+    }
+
+    /**
+     * Función auxiliar para mostrar mensajes rápidos en pantalla (Toast).
+     */
+    fun mensaje(texto: String) {
+        Toast.makeText(this, texto, Toast.LENGTH_LONG).show()
+    }
+}
+
+--------------------------------------------------------------------------------
+
+Nombre del archivo: UsuariosNuevos.kt
+Descripcion: Actividad para dar de alta nuevos usuarios y visualizar la lista completa.
+Enlace a otros archvos:
+    - activity_usuarios_nuevos.xml (Layout de la pantalla)
+    - DatosGlobales.kt (Para guardar y leer usuarios)
+    - MainActivity.kt (Para el botón volver)
+Codigo completo:
+package com.example.ejercicio2usuarios
+
+import android.content.Intent
+import android.os.Bundle
+import android.text.method.ScrollingMovementMethod
+import android.widget.Button
+import android.widget.EditText
+import android.widget.TextView
+import android.widget.Toast
+import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+
+class UsuariosNuevos : AppCompatActivity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContentView(R.layout.activity_usuarios_nuevos)
+
+        // Ajuste de paddings para la interfaz moderna.
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            insets
+        }
+
+        // Recupera el nombre del usuario que inició sesión desde el Intent anterior.
+        val usuarioLogeado = intent.getStringExtra("USUARIO_LOGUEADO") ?: "Invitado"
+        mensaje("Bienvenido $usuarioLogeado")
+
+        // --- VINCULACIÓN DE COMPONENTES ---
+        val btnVolver = findViewById<Button>(R.id.btnVolver)
+        val btnIngresar = findViewById<Button>(R.id.btnIngresar)
+        val txtNombreNuevo = findViewById<EditText>(R.id.txtNombreNuevo)
+        val txtUsuarioNuevo = findViewById<EditText>(R.id.txtUsuarioNuevo)
+        val txtClaveNuevo = findViewById<EditText>(R.id.txtClaveNuevo)
+
+        // CARGA INICIAL: Muestra los usuarios que ya existen en la lista.
+        presentaUsuarios()
+
+        // BOTÓN VOLVER: Regresa a la pantalla de Login.
+        btnVolver.setOnClickListener {
+            val intent = Intent(this, MainActivity::class.java)
+            startActivity(intent)
+            finish()
+        }
+
+        // BOTÓN INGRESAR (Registrar): Crea un nuevo usuario y lo añade a la lista.
+        btnIngresar.setOnClickListener {
+            val nombre = txtNombreNuevo.text.toString().trim()
+            val usuario = txtUsuarioNuevo.text.toString().trim()
+            val clave = txtClaveNuevo.text.toString().trim()
+
+            // VALIDACIÓN: Comprueba que todos los campos tengan contenido.
+            if (nombre.isNotEmpty() && usuario.isNotEmpty() && clave.isNotEmpty()) {
+
+                // PERSISTENCIA: Crea el objeto Usuario y lo añade a la lista global.
+                // Se asigna 'usuarioLogeado' como el creador del registro.
+                DatosGlobales.listaUsuarios.add(Usuario(usuarioLogeado, nombre, usuario, clave))
+
+                // ACTUALIZACIÓN: Refresca el TextView que muestra la lista.
+                presentaUsuarios()
+
+                // LIMPIEZA: Vacía los campos de texto para un nuevo ingreso.
+                txtNombreNuevo.text.clear()
+                txtUsuarioNuevo.text.clear()
+                txtClaveNuevo.text.clear()
+
+                mensaje("Usuario agregado por $usuarioLogeado")
+            } else {
+                mensaje("Por favor, completa todos los campos")
+            }
+        }
+    }
+
+    /**
+     * Función que recorre la lista global de usuarios y construye una cadena
+     * de texto formateada para mostrarla en el TextView txvTablaUsuarios.
+     */
+    fun presentaUsuarios() {
+        val txvTablaUsuarios = findViewById<TextView>(R.id.txvTablaUsuarios)
+        // Habilita el desplazamiento vertical si el texto supera el tamaño del componente.
+        txvTablaUsuarios.movementMethod = ScrollingMovementMethod()
+
+        var texto = ""
+        // Itera sobre cada usuario en la lista compartida.
+        for (u in DatosGlobales.listaUsuarios) {
+            texto += "Creado por: ${u.creador} | Nombre: ${u.nombre} | Usuario: ${u.usuario} | Clave: ${u.clave}\n\n"
+        }
+
+        // Asigna el texto acumulado al componente visual.
+        txvTablaUsuarios.text = texto
+    }
+
+    fun mensaje(texto: String) {
+        Toast.makeText(this, texto, Toast.LENGTH_LONG).show()
+    }
+}
+
+--------------------------------------------------------------------------------
+
+Nombre del archivo: activity_main.xml
+Descripcion: Definición visual de la pantalla de Login mediante ConstraintLayout.
+Enlace a otros archvos:
+    - MainActivity.kt (Controla la lógica de esta vista)
+Codigo completo:
+[OMITIDO POR SER ARCHIVO DE SISTEMA XML - VER DIBUJO DE PANTALLA ARRIBA]
+
+--------------------------------------------------------------------------------
+
+Nombre del archivo: activity_usuarios_nuevos.xml
+Descripcion: Definición visual de la pantalla de Registro mediante ConstraintLayout.
+Enlace a otros archvos:
+    - UsuariosNuevos.kt (Controla la lógica de esta vista)
+Codigo completo:
+[OMITIDO POR SER ARCHIVO DE SISTEMA XML - VER DIBUJO DE PANTALLA ARRIBA]
+
+--------------------------------------------------------------------------------
+
+Nombre del archivo: AndroidManifest.xml
+Descripcion: Archivo de configuración global de la aplicación Android.
+             Declara las actividades y permisos.
+Enlace a otros archvos:
+    - MainActivity.kt (Declarada como actividad principal)
+    - UsuariosNuevos.kt (Declarada como actividad secundaria)
+Codigo completo:
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Ejercicio2Usuarios"
+        tools:targetApi="31">
+
+        <!-- Actividad Principal: Lanzador de la aplicación -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Actividad de Usuarios Nuevos -->
+        <activity
+            android:name=".UsuariosNuevos"
+            android:exported="false" />
+
+    </application>
+
+</manifest>
+
+================================================================================
+                    FIN DEL RESUMEN
+================================================================================
